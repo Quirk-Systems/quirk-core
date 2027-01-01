@@ -8,7 +8,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from scripts.validate_preference_wedge import (
-    MAX_BYTES, ContractError, load_document, main, validate_document,
+    MAX_BYTES, ContractError, load_document, main, validate_document, validate_schema,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -64,6 +64,25 @@ class PreferenceInputs(unittest.TestCase):
                     path.write_bytes(padded + b" ")
                     args = (path, EXAMPLE) if source == SCHEMA else (SCHEMA, path)
                     self.assert_cli_error(*args, f"file exceeds {MAX_BYTES} bytes")
+
+    def test_pinned_schema_ignores_object_order_but_rejects_weakened_rules(self):
+        schema = load_document(SCHEMA)
+        validate_schema(dict(reversed(list(schema.items()))))
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "schema.json"
+            for section in ("$defs", "oneOf", "additionalProperties"):
+                with self.subTest(section=section):
+                    mutated = load_document(SCHEMA)
+                    if section == "$defs":
+                        mutated[section]["actor"] = {}
+                    elif section == "oneOf":
+                        mutated[section] = [{}]
+                    else:
+                        mutated[section] = True
+                    with self.assertRaisesRegex(ContractError, "schema digest"):
+                        validate_schema(mutated)
+                    path.write_text(json.dumps(mutated), encoding="utf-8")
+                    self.assert_cli_error(path, EXAMPLE, "schema digest")
 
     def test_excessive_nesting_uses_the_normal_error_path(self):
         with tempfile.TemporaryDirectory() as folder:

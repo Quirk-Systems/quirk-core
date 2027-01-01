@@ -12,6 +12,8 @@ from pathlib import Path
 
 MAX_BYTES = 256 * 1024
 SCHEMA_ID = "https://github.com/Quirk-Systems/quirk-core/blob/main/schemas/preference-evidence-wedge.v1.schema.json"
+# Digest of the entire parsed v1 schema using canonical_sha256. Formatting is immaterial.
+SCHEMA_DIGEST = "sha256:2bd0986c64a71fa3b7180400f5a956fad1af1e619506704f5d7daf3ec0210d8d"
 ROOT_VERSION = "preference-evidence-wedge.v1"
 HASH_RE = re.compile(r"^sha256:[0-9a-f]{64}$")
 SUBJECT_RE = re.compile(r"^user:[a-z0-9][a-z0-9._-]{0,63}$")
@@ -75,7 +77,7 @@ def canonical_sha256(value):
             value, sort_keys=True, separators=(",", ":"),
             ensure_ascii=False, allow_nan=False,
         ).encode("utf-8")
-    except (TypeError, ValueError) as error:
+    except (TypeError, ValueError, RecursionError) as error:
         raise ContractError(f"cannot canonicalize value: {error}") from error
     return "sha256:" + hashlib.sha256(encoded).hexdigest()
 
@@ -337,6 +339,7 @@ def validate_schema(schema):
     except (KeyError, TypeError) as error:
         raise ContractError("schema: missing root schema_version const") from error
     _constant(root_constant, ROOT_VERSION, "schema.properties.schema_version.const")
+    _constant(canonical_sha256(schema), SCHEMA_DIGEST, "schema digest")
 
 
 def main(argv=None):

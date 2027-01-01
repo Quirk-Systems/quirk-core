@@ -47,4 +47,6 @@ python -m unittest discover -s tests -v
 
 The JSON Schema mirrors the closed structure and lifecycle branches. The dependency-free Python validator enforces cross-object references, exact copied semantics, content hashes, and temporal ordering; it does not claim to be a general JSON Schema implementation.
 
+The validator checks the entire parsed schema against `SCHEMA_DIGEST` using the same canonical JSON encoding as the evidence records. Reformatting object keys preserves this check. Changes to definitions, constants, or lifecycle branches require an explicit review and pin update. The reference file SHA-256 for byte-level interoperability with Project Scaffold is `db5cf4cd2b2d7131bef945b828b17a35fa02a08f1bfa5b7af5bcb9c6dde87ca7`. These two digests cover different representations.
+
 The two checked-in examples show project-only approval and separate edge opt-in. The test suite constructs and fully re-addresses an explicit-rejection document from the project-only example, then exercises both its valid path and forbidden post-rejection projection/edge mutations. Actor authentication fields are upstream assertions supplied to the portable contract, not identity-provider verification.
