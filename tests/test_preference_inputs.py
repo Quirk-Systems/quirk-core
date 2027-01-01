@@ -84,8 +84,14 @@ class PreferenceInputs(unittest.TestCase):
                     path.write_text(json.dumps(mutated), encoding="utf-8")
                     self.assert_cli_error(path, EXAMPLE, "schema digest")
 
-    def test_excessive_nesting_uses_the_normal_error_path(self):
+    def test_recursion_error_from_decoder_is_a_contract_error(self):
+        with patch("scripts.validate_preference_wedge.json.loads", side_effect=RecursionError):
+            with self.assertRaisesRegex(ContractError, "nesting"):
+                load_document(EXAMPLE)
+
+    def test_deep_array_is_rejected_even_if_the_decoder_can_parse_it(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "nested.json"
             path.write_bytes(b"[" * 32000 + b"]" * 32000)
-            self.assert_cli_error(SCHEMA, path, "nesting")
+            # A nonrecursive decoder can reach the root-object check instead.
+            self.assert_cli_error(SCHEMA, path, "error:")
