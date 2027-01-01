@@ -50,7 +50,8 @@ def _number(raw):
 
 def load_document(path):
     path = Path(path)
-    raw = path.read_bytes()
+    with path.open("rb") as handle:
+        raw = handle.read(MAX_BYTES + 1)
     if len(raw) > MAX_BYTES:
         raise ContractError(f"{path}: file exceeds {MAX_BYTES} bytes")
     try:
@@ -146,7 +147,7 @@ def _validate_candidate(value):
     }
     _object(value, keys, "candidate")
     _constant(value["predicate"], "presentation.response_density", "candidate.predicate")
-    if value["value"] not in VALUES:
+    if not isinstance(value["value"], str) or value["value"] not in VALUES:
         _fail("candidate.value", "must be concise, balanced, or detailed")
     _object(value["subject"], {"kind", "subject_id"}, "candidate.subject")
     _constant(value["subject"]["kind"], "authenticated_self", "candidate.subject.kind")
@@ -195,7 +196,7 @@ def _validate_decision(value, proposal, candidate, proposed, candidate_expires):
     keys = {"object_version", "id", "content_sha256", "proposal_ref", "outcome", "actor", "explicit", "scope", "decided_at", "expires_at", "approved_effects", "runtime_authority"}
     _object(value, keys, "decision")
     _ref(value["proposal_ref"], proposal, "decision.proposal_ref")
-    if value["outcome"] not in {"approved", "rejected"}:
+    if not isinstance(value["outcome"], str) or value["outcome"] not in {"approved", "rejected"}:
         _fail("decision.outcome", "must be approved or rejected")
     _actor(value["actor"], candidate["subject"]["subject_id"], "decision.actor")
     if value["actor"] != candidate["evidence"]["actor"]:

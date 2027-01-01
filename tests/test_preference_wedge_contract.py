@@ -106,6 +106,17 @@ class PreferenceWedgeContractTests(unittest.TestCase):
                 with self.assertRaises(ContractError):
                     load_document(Path(handle.name))
 
+    def test_candidate_value_and_decision_outcome_must_be_strings(self):
+        for value in ([], {}):
+            with self.subTest(field="candidate.value", value=value):
+                doc = load_example("project-only.json")
+                doc["candidate"]["value"] = value
+                self.assert_invalid(doc)
+            with self.subTest(field="decision.outcome", value=value):
+                doc = load_example("project-only.json")
+                doc["decision"]["outcome"] = value
+                self.assert_invalid(doc)
+
     def test_unknown_field_fails_at_each_object_depth(self):
         paths = [
             (), ("candidate",), ("candidate", "subject"), ("candidate", "scope"),
