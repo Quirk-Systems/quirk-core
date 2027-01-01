@@ -1,0 +1,81 @@
+{
+  "schema_version": "evidence-receipt.v1",
+  "receipt_id": "qreceipt.2027-01-01.preference-input-validation",
+  "repository": "Quirk-Systems/quirk-core",
+  "status": "verified",
+  "subject": {
+    "base_commit": "012ef0b307d10b4b7e5fd83c7eb5d313aaa44c11",
+    "commit": "ac51456fb6dd235a7e41d871f3b12086ab0333ab",
+    "changed_paths": [
+      ".gitignore",
+      "scripts/validate_preference_wedge.py",
+      "tests/test_preference_inputs.py",
+      "tests/test_preference_wedge_contract.py"
+    ]
+  },
+  "claims": [
+    {
+      "claim_id": "qclaim.preference-input-validation",
+      "claim_type": "test",
+      "authority_effect": "none",
+      "statement": "The candidate loader bounds reads for documents and schemas, routes malformed types and excessive nesting through ContractError, and leaves both documented examples and the frozen tranche valid.",
+      "evidence_paths": [
+        "scripts/validate_preference_wedge.py",
+        "tests/test_preference_inputs.py",
+        "tests/test_preference_wedge_contract.py"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": ".gitignore",
+      "state": "present",
+      "git_blob": "43ae0e2a6c6d8fca34872506ca0f2e64194fec7c",
+      "sha256": "sha256:6feaded4e28ea86e001a6751b4e3d960e8b7c31b9616ff9936b79297086e809b"
+    },
+    {
+      "path": "scripts/validate_preference_wedge.py",
+      "state": "present",
+      "git_blob": "206b63b26e7f2b9ec5c8be750c25f9d0b886edff",
+      "sha256": "sha256:6f39d7c014b430640bb8ade526795dcb058a01fcdffdfb2cfcdef658022c387d"
+    },
+    {
+      "path": "tests/test_preference_inputs.py",
+      "state": "present",
+      "git_blob": "14d3088012ec374f22455f0b17d267100d56d359",
+      "sha256": "sha256:41226a6e6520d00ccd7f9a33741caaab171ee07fc1b1b9d060f8c4c25ba05219"
+    },
+    {
+      "path": "tests/test_preference_wedge_contract.py",
+      "state": "present",
+      "git_blob": "9b435b86f7c229cad33e0f89927d7cd8dc21b87e",
+      "sha256": "sha256:686553609583ea740647e88db1476035b0625f792433b6853efe16f052087471"
+    }
+  ],
+  "verification": {
+    "commands": [
+      {
+        "command": "python -m unittest discover -s tests -v",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
+        "command": "python scripts/validate_preference_wedge.py --schema schemas/preference-evidence-wedge.v1.schema.json examples/preference-evidence-wedge/*.json",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
+        "command": "python contracts/v0.2/check-contract-tranche.py",
+        "result": "pass",
+        "exit_code": 0
+      }
+    ],
+    "verified_at": "2027-01-01T17:00:10Z"
+  },
+  "authority": {
+    "admission_effect": "none",
+    "authority_ref": null
+  },
+  "correction": null,
+  "receipt_sha256": "sha256:7622b9ca9c5742f9b4904a03661a151d9e73b5299b617b31014d5bf020b3f5d1"
+}

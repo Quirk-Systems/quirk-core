@@ -1,0 +1,158 @@
+{
+  "schema_version": "evidence-receipt.v1",
+  "receipt_id": "qreceipt.2027-01-01.preference-portable-tests",
+  "repository": "Quirk-Systems/quirk-core",
+  "status": "verified",
+  "subject": {
+    "base_commit": "b3162b0cd6dcc6c07570f240ca33c711ed860f0b",
+    "commit": "300dca0ba05b35aab97aa9f7f8d6ed779edd1679",
+    "changed_paths": [
+      ".github/workflows/evidence-binding.yml",
+      ".gitignore",
+      ".quirk/evidence/2026-08-21-preference-evidence-contract.json",
+      ".quirk/evidence/2027-01-01-preference-evidence-merge.json",
+      ".quirk/evidence/2027-01-01-preference-input-validation.json",
+      ".quirk/evidence/2027-01-01-preference-schema-pin.json",
+      ".quirk/manifest.json",
+      "docs/canon/preference-evidence-wedge.md",
+      "docs/canon/preference-language.md",
+      "examples/preference-evidence-wedge/edge-opt-in.json",
+      "examples/preference-evidence-wedge/project-only.json",
+      "schemas/preference-evidence-wedge.v1.schema.json",
+      "scripts/validate_preference_wedge.py",
+      "tests/test_preference_inputs.py",
+      "tests/test_preference_wedge_contract.py"
+    ]
+  },
+  "claims": [
+    {
+      "claim_id": "qclaim.preference-portable-tests",
+      "claim_type": "test",
+      "authority_effect": "none",
+      "statement": "The v1 validator binds the full parsed schema, rejects permissive mutations, bounds reads and handles malformed inputs. Both examples and the frozen tranche passed locally. No runtime or admission authority is granted.",
+      "evidence_paths": [
+        "scripts/validate_preference_wedge.py",
+        "tests/test_preference_inputs.py",
+        "tests/test_preference_wedge_contract.py"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": ".github/workflows/evidence-binding.yml",
+      "state": "present",
+      "git_blob": "2a84cbe59bbaeabeb7363c16f831818ccf9ef8cf",
+      "sha256": "sha256:b0a2e67e1f93d3ff19b44184968ae812f5d4e7b08cd743927c59c24ff96e7087"
+    },
+    {
+      "path": ".gitignore",
+      "state": "present",
+      "git_blob": "43ae0e2a6c6d8fca34872506ca0f2e64194fec7c",
+      "sha256": "sha256:6feaded4e28ea86e001a6751b4e3d960e8b7c31b9616ff9936b79297086e809b"
+    },
+    {
+      "path": ".quirk/evidence/2026-08-21-preference-evidence-contract.json",
+      "state": "present",
+      "git_blob": "4e42c8fd514e23f8e326993b793fde43654a9296",
+      "sha256": "sha256:9bdcb1b5d6dc128cb39c5b7ecb2b3117f568e606cfa7c2aa3cdfca72f651269c"
+    },
+    {
+      "path": ".quirk/evidence/2027-01-01-preference-evidence-merge.json",
+      "state": "present",
+      "git_blob": "de19afe1458025d7f2c23d7f32dbf6b3770eeb72",
+      "sha256": "sha256:8dbff45ee12fa2c469b885d0116ef76252b0f63f612ad762a9c5f43ebe71fc74"
+    },
+    {
+      "path": ".quirk/evidence/2027-01-01-preference-input-validation.json",
+      "state": "present",
+      "git_blob": "6b84f66ca793f0febd56752725c051cc9885b7d6",
+      "sha256": "sha256:b1738f9653d6eb5d5024391a3eb04e06b4ffbb87a832da0de590b32ceb783c20"
+    },
+    {
+      "path": ".quirk/evidence/2027-01-01-preference-schema-pin.json",
+      "state": "present",
+      "git_blob": "26bd54c223176b7fa88905448e277573fea245f6",
+      "sha256": "sha256:557ea49df8cb500ba3d632e2bd04e61c84a3855468433e9c12b010d0b8ff115b"
+    },
+    {
+      "path": ".quirk/manifest.json",
+      "state": "present",
+      "git_blob": "1213d05ea4a58e7d2fb0d283132101d686034cb0",
+      "sha256": "sha256:a4845f8636f61a78d7b72cd74efcf7b9ad2e63c46a9700815e49a306f9d0797c"
+    },
+    {
+      "path": "docs/canon/preference-evidence-wedge.md",
+      "state": "present",
+      "git_blob": "24407abc05061f23c7515496cd53219b18fb9a5b",
+      "sha256": "sha256:b3df99d56c803297d41723a73a3bb4c7835a7c0bf9788b4059b4e13cc5d2e068"
+    },
+    {
+      "path": "docs/canon/preference-language.md",
+      "state": "present",
+      "git_blob": "bc2dd40741f120b25babcaf677c9898e34eba480",
+      "sha256": "sha256:0c231159b560cb89ec592efbde74fd34f1af141d873b669d5653e5c1cd5aa827"
+    },
+    {
+      "path": "examples/preference-evidence-wedge/edge-opt-in.json",
+      "state": "present",
+      "git_blob": "e9d82ff5fd785346aa1ab7b68ca55542e3cc6f2f",
+      "sha256": "sha256:6d22101a4ce8e7aa9a2475d0e063c29500cca8df71de21d842784708751e3862"
+    },
+    {
+      "path": "examples/preference-evidence-wedge/project-only.json",
+      "state": "present",
+      "git_blob": "bcea15fd2197b5710dea4fbf39b6cffe128bb3c5",
+      "sha256": "sha256:54098674a02d9fdce81d89b0b30349ed868c8a6750c89343814f036c0303a41f"
+    },
+    {
+      "path": "schemas/preference-evidence-wedge.v1.schema.json",
+      "state": "present",
+      "git_blob": "8b04608ffee9a326f5562e1a496a49d8e1db098c",
+      "sha256": "sha256:db5cf4cd2b2d7131bef945b828b17a35fa02a08f1bfa5b7af5bcb9c6dde87ca7"
+    },
+    {
+      "path": "scripts/validate_preference_wedge.py",
+      "state": "present",
+      "git_blob": "da9b7e41d3d26571fbee1aed93f3d018c605fc0f",
+      "sha256": "sha256:1c3704974353b8c287e8dfee830ed2f83d7d7e8ac5d96fcb58add71687a4310c"
+    },
+    {
+      "path": "tests/test_preference_inputs.py",
+      "state": "present",
+      "git_blob": "a21509b04ccdc02d314d2f1fb1be35a07175eeee",
+      "sha256": "sha256:1682d537fcbabc02cf87f9fede2c949184afa7220ba47d0d468f9567b5d98b41"
+    },
+    {
+      "path": "tests/test_preference_wedge_contract.py",
+      "state": "present",
+      "git_blob": "9b435b86f7c229cad33e0f89927d7cd8dc21b87e",
+      "sha256": "sha256:686553609583ea740647e88db1476035b0625f792433b6853efe16f052087471"
+    }
+  ],
+  "verification": {
+    "commands": [
+      {
+        "command": "python -m unittest discover -s tests -v",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
+        "command": "python scripts/validate_preference_wedge.py --schema schemas/preference-evidence-wedge.v1.schema.json examples/preference-evidence-wedge/*.json",
+        "result": "pass",
+        "exit_code": 0
+      },
+      {
+        "command": "python contracts/v0.2/check-contract-tranche.py",
+        "result": "pass",
+        "exit_code": 0
+      }
+    ],
+    "verified_at": "2027-01-01T17:04:03Z"
+  },
+  "authority": {
+    "admission_effect": "none",
+    "authority_ref": null
+  },
+  "correction": null,
+  "receipt_sha256": "sha256:1523a75322f7ed744e73f93ded123e3287d6b15909d2742c009f6925b0a6fb55"
+}
