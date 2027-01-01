@@ -63,6 +63,8 @@ def load_document(path):
             text, object_pairs_hook=_pairs, parse_int=_number,
             parse_float=_number, parse_constant=_number,
         )
+    except RecursionError as error:
+        raise ContractError(f"{path}: excessive JSON nesting") from error
     except json.JSONDecodeError as error:
         raise ContractError(f"{path}: invalid JSON: {error.msg}") from error
 
